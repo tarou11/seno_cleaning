@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瀬野ドライクリーニング本店｜北見市南仲町のクリーニング店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2430;
+    --sub: #6b6f78;
+    --line: #d9d6cf;
+    --paper: #f7f6f3;
+    --navy: #14213d;
+    --serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --sans: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 2;
+    letter-spacing: 0.06em;
+    word-break: keep-all;
+    line-break: strict;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== FV ===== */
+  .fv {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: url('images/fv-bg.jpg') center / cover no-repeat;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+  }
+  .fv::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(247,246,243,0.25) 0%, rgba(247,246,243,0) 60%);
+  }
+  .brand-vertical {
+    position: absolute;
+    left: 44px;
+    top: 48px;
+    writing-mode: vertical-rl;
+    font-family: var(--serif);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--ink);
+    z-index: 2;
+  }
+  .brand-vertical span + span { margin-right: 0.8em; }
+  .fv-copy {
+    position: absolute;
+    left: 9.5%;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(22px, 2.6vw, 34px);
+    line-height: 2.1;
+    letter-spacing: 0.22em;
+    color: var(--ink);
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .fv-side {
+    position: absolute;
+    right: 0.5%;
+    bottom: 5vh;
+    width: 320px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 22px;
+  }
+  .fv-intro {
+    font-size: 15px;
+    line-height: 2.1;
+    color: var(--ink);
+    text-align: left;
+  }
+  .fv-cta {
+    display: block;
+    align-self: flex-start;
+    padding: 20px 44px;
+    background: var(--navy);
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    border-radius: 0;
+    transition: background-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .fv-cta:hover {
+    background: #1d2f55;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(20,33,61,0.18);
+  }
+
+  /* ===== Common ===== */
+  section { position: relative; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  .section { padding: 160px 0; }
+  .label {
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--sub);
+    margin-bottom: 18px;
+  }
+  .heading {
+    text-wrap: balance;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(22px, 2.6vw, 30px);
+    letter-spacing: 0.18em;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  .text { font-size: 15px; color: #3a3d45; line-height: 2.2; text-wrap: pretty; }
+  .text + .text { margin-top: 16px; }
+
+  /* ===== Split (alternating) ===== */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+    align-items: center;
+  }
+  .split.reverse .split-img { order: 2; }
+  .split.reverse .split-body { order: 1; }
+  .split-img img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .split-body { padding: 0 8px; }
+
+  /* ===== Strength cards ===== */
+  .divider { height: 1px; background: var(--line); max-width: 1080px; margin: 0 auto; }
+
+  /* ===== Proposal ===== */
+  .proposal {
+    border: 1px solid var(--line);
+    padding: 72px 64px;
+    background: #fff;
+    text-align: center;
+  }
+  .proposal .heading { margin-bottom: 24px; }
+  .proposal .text { text-align: center; }
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    padding: 6px 18px;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    margin-bottom: 24px;
+  }
+
+  /* ===== Reviews ===== */
+  .reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .review {
+    border-top: 1px solid var(--ink);
+    padding: 36px 4px 8px;
+  }
+  .stars { font-size: 14px; letter-spacing: 0.2em; color: #a58b5c; margin-bottom: 14px; }
+  .review p { font-size: 15px; line-height: 2.1; color: #3a3d45; }
+
+  /* ===== Store info ===== */
+  .info-table { width: 100%; border-collapse: collapse; margin-bottom: 64px; }
+  .info-table th, .info-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 22px 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .info-table th { width: 28%; font-weight: 400; color: var(--sub); font-family: var(--serif); }
+  .info-table a { border-bottom: 1px solid var(--ink); }
+  .map-wrap { width: 100%; }
+  .map-wrap iframe { width: 100%; height: 440px; display: block; }
+  .map-btn-wrap { text-align: center; margin-top: 28px; }
+  .map-btn {
+    display: inline-block;
+    padding: 18px 52px;
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    font-family: var(--serif);
+    letter-spacing: 0.2em;
+    font-size: 15px;
+    border-radius: 0;
+    transition: background-color 0.4s ease, color 0.4s ease, transform 0.4s ease;
+  }
+  .map-btn:hover {
+    background: var(--navy);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  footer {
+    padding: 56px 0;
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--sub);
+    border-top: 1px solid var(--line);
+  }
+
+  /* Fade-in on scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; gap: 48px; }
+    .split.reverse .split-img, .split.reverse .split-body { order: initial; }
+    .reviews { grid-template-columns: 1fr; }
+    .proposal { padding: 48px 28px; }
+    .section { padding: 110px 0; }
+  }
+  @media (max-width: 720px) {
+    .fv { flex-direction: column; min-height: 100svh; }
+    .fv::before {
+      background: linear-gradient(180deg, rgba(247,246,243,0.15) 0%, rgba(247,246,243,0.35) 100%);
+    }
+    .brand-vertical { left: 14px; top: 28px; font-size: 11px; }
+    .fv-copy {
+      left: auto;
+      right: 18px;
+      top: 96px;
+      transform: none;
+      font-size: 22px;
+      line-height: 2;
+      letter-spacing: 0.14em;
+    }
+    .fv-side {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      width: auto;
+      top: auto;
+      bottom: 48px;
+      padding: 0;
+      gap: 28px;
+    }
+    .fv-intro { font-size: 14px; line-height: 2; }
+    .fv-cta { align-self: stretch; text-align: center; padding: 18px 20px; }
+    .container { padding: 0 24px; }
+    .info-table th, .info-table td { display: block; width: 100%; }
+    .info-table th { padding-bottom: 4px; border-bottom: none; }
+    .info-table td { padding-top: 0; }
+    .map-wrap iframe { height: 320px; }
+    .map-btn { width: 100%; padding: 18px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== FV ===== -->
+<section class="fv">
+  <p class="brand-vertical">
+    <span>有限会社瀬野ドライクリーニング</span>
+    <span>北見市南仲町</span>
+  </p>
+
+  <h1 class="fv-copy">諦めていた一着も、<br>丁寧に向き合います。</h1>
+
+  <div class="fv-side">
+    <p class="fv-intro">
+      創業59年。独自のシミ抜き技術「元祖自現流」で、<br>
+      他店で断られたシミもご相談ください。
+    </p>
+    <a class="fv-cta" href="#info">店舗情報を見る</a>
+  </div>
+</section>
+
+<!-- ===== 強み ===== -->
+<section class="section">
+  <div class="container">
+    <div class="split reveal">
+      <div class="split-img">
+        <img src="images/strength.jpg" alt="シミ抜きを行う作業の様子">
+      </div>
+      <div class="split-body">
+        <p class="label">STRENGTH</p>
+        <h2 class="heading">心の通う接客と、<br>丁寧な説明を。</h2>
+        <p class="text">創業59年の豊富な経験と実績に基づき、心の通う接客と丁寧な説明をモットーにしています。</p>
+        <p class="text">シミ抜き技術「元祖自現流」を含む独自のクリーニング技術と、多様なサービスでお応えします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 創業者ストーリー ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="split reverse reveal">
+      <div class="split-img">
+        <img src="images/founder.jpg" alt="店内の様子">
+      </div>
+      <div class="split-body">
+        <p class="label">STORY</p>
+        <h2 class="heading">地域の生活を支え、<br>長く信頼される店を。</h2>
+        <p class="text">創業者の瀬野顕は、地域に根ざしたクリーニングサービスを提供するために店を始めました。</p>
+        <p class="text">その思いは「地域の生活を支え、長く信頼されるクリーニング店を築くこと」にあり、50年以上にわたり受け継がれています。</p>
+        <p class="text">免許返納された高齢の方向けの無料集配サービスなど、地域のニーズに応えながら、便利で安心できる店づくりを進めています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== イチオシ ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="split reveal">
+      <div class="split-img">
+        <img src="images/recommend.jpg" alt="シミ抜きに使う道具">
+      </div>
+      <div class="split-body">
+        <p class="label">SERVICE</p>
+        <h2 class="heading">他店で取れなかった<br>シミにも。</h2>
+        <p class="text">独自の「元祖自現流」シミ抜き技術が自慢です。他店で取れなかったシミにも対応できます。</p>
+        <p class="text">免許返納された方向けに、無料集配サービスを提供しています。</p>
+        <p class="text">PayPay、d払い、au PAY、メルペイなど各種キャッシュレス決済に対応しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 有ればいいなと思うサービス ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="proposal reveal">
+      <p class="badge">企業様へのご提案サービス</p>
+      <h2 class="heading">「職人が教える」<br>ご自宅での日々のお手入れ・染み抜き指導ワークショップ</h2>
+      <p class="text">衣類の扱い方や、ご家庭でできる日々のお手入れ、シミへの初期対応をプロの職人が分かりやすくお伝えする指導ワークショップです。</p>
+      <p class="text">企業様の福利厚生や社内研修、地域のイベントなどに向けた企画として、ご提案させていただけましたら幸いです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 口コミ ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <p class="label reveal" style="text-align:center;">VOICE</p>
+    <h2 class="heading reveal" style="text-align:center;">お客様の声</h2>
+    <div class="reviews reveal">
+      <div class="review">
+        <p class="stars">★★★★</p>
+        <p>ひどくシミが付いた服を低料金できれいにしてくれました。信頼できるお店です。</p>
+      </div>
+      <div class="review">
+        <p class="stars">★★★★★</p>
+        <p>とても丁寧に対応していただきました。仕上がりも素早く完璧です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 店舗情報 ===== -->
+<section class="section" id="info" style="padding-top:0;">
+  <div class="container">
+    <p class="label reveal" style="text-align:center;">INFORMATION</p>
+    <h2 class="heading reveal" style="text-align:center;">店舗情報</h2>
+
+    <table class="info-table reveal">
+      <tr><th>店名</th><td>瀬野ドライクリーニング本店</td></tr>
+      <tr><th>会社名</th><td>有限会社瀬野ドライクリーニング</td></tr>
+      <tr><th>住所</th><td>北海道北見市南仲町3丁目4-21</td></tr>
+      <tr><th>電話番号</th><td><a href="tel:0120018814">0120-018-814</a></td></tr>
+      <tr><th>定休日</th><td>日曜日・祭日</td></tr>
+      <tr><th>公式HP</th><td><a href="https://denshobato.com/tokusen/seno_dc/top.tks" target="_blank" rel="noopener">denshobato.com（瀬野ドライクリーニング）</a></td></tr>
+      <tr><th>Instagram</th><td><a href="https://www.instagram.com/gentle_seno/" target="_blank" rel="noopener">@gentle_seno</a></td></tr>
+    </table>
+
+    <div class="map-wrap reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2879.710108380276!2d143.89720097569685!3d43.79962804294878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f6d5710e5dff2ef%3A0xb8cd1228b9bdfb21!2z54Cs6YeO44OJ44Op44Kk44Kv44Oq44O844OL44Oz44Kw5pys5bqX!5e0!3m2!1sja!2sjp!4v1797211701565!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="瀬野ドライクリーニング本店の地図"></iframe>
+    </div>
+    <div class="map-btn-wrap reveal">
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E7%80%AC%E9%87%8E%E3%83%89%E3%83%A9%E3%82%A4%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E6%9C%AC%E5%BA%97+%E5%8C%97%E6%B5%B7%E9%81%93%E5%8C%97%E8%A6%8B%E5%B8%82%E5%8D%97%E4%BB%B2%E7%94%BA3%E4%B8%81%E7%9B%AE4-21" target="_blank" rel="noopener">地図を開く</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 瀬野ドライクリーニング本店</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
